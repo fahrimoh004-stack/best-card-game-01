@@ -1,0 +1,1 @@
+{"description":"Lantern Bazaar Duel — an original 1v1 card game for the make.fun best-card-game bounty","license":"MIT","name":"lantern-bazaar-duel","private":true,"scripts":{"build":"mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts","serve":"node serve.ts"},"type":"module","version":"1.0.0"}

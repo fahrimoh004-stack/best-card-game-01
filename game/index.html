@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Bazaar Duel — a card game of the night market</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Lantern Bazaar Duel game table">
+  <div class="skyline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="string-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <header id="topbar">
+    <div class="brand"><span class="brand-lantern">🏮</span><div><strong>Lantern Bazaar Duel</strong><small>outbid the Keeper, lane by lane</small></div></div>
+    <div id="roundBadge" class="badge">ROUND 1 / 8</div>
+    <div id="trumpBadge" class="badge trump">TRUMP ☾ MOON +2</div>
+    <div class="top-actions">
+      <button id="helpBtn" type="button" title="How to play (H)">? Help</button>
+      <button id="muteBtn" type="button" title="Sound on/off">♪ Sound</button>
+      <button id="restartBtn" type="button" title="Restart (R)">↻ Restart</button>
+    </div>
+  </header>
+
+  <section id="keeperRow" aria-label="Opponent">
+    <div class="duelist keeper-card" id="keeperPanel">
+      <div class="avatar keeper-avatar">☾</div>
+      <div class="duelist-main">
+        <div class="duelist-name">Keeper of the Ninth Stall</div>
+        <div class="life-line"><span class="heart">♥</span><b id="keeperLife">20</b><div class="life-bar"><i id="keeperLifeBar"></i></div><span class="score-chip">Score <b id="keeperScore">0</b></span></div>
+      </div>
+      <div id="intentBox">Keeper intends:<strong id="intentSuit">◆ EMBER</strong></div>
+    </div>
+    <div id="keeperHand" class="keeper-hand" aria-label="Keeper hand, face up"></div>
+    <div class="pile keeper-pile"><div class="pile-card">☾</div><span>Deck <b id="keeperDeck">29</b></span></div>
+  </section>
+
+  <section id="lanes" aria-label="Three bazaar lanes"></section>
+
+  <div id="messageBar" role="status">Pick a card, then a lane. Trump cards gain +2 power.</div>
+
+  <section id="playerRow" aria-label="Your hand">
+    <div class="duelist player-card" id="playerPanel">
+      <div class="avatar player-avatar">✦</div>
+      <div class="duelist-main">
+        <div class="duelist-name">You — Challenger</div>
+        <div class="life-line"><span class="heart">♥</span><b id="playerLife">20</b><div class="life-bar player"><i id="playerLifeBar"></i></div><span class="score-chip">Score <b id="playerScore">0</b></span></div>
+      </div>
+      <div id="energyBox"><span>Lanterns</span><div id="energyPips"></div><b id="energyText">6 / 6</b></div>
+    </div>
+    <div id="playerHand" class="player-hand" aria-label="Your hand"></div>
+    <div class="turn-panel">
+      <button id="endTurnBtn" type="button">End Turn ⏎<small>Keeper plays, lanes resolve</small></button>
+      <div class="pile-line">Deck <b id="playerDeck">29</b> · Discard <b id="discardCount">0</b></div>
+      <div class="keys-hint">1–7 card · ←→ lane · Enter play · Space end</div>
+    </div>
+  </section>
+
+  <div id="floatLayer" aria-hidden="true"></div>
+
+  <section id="titleScreen" class="overlay">
+    <div class="fan" aria-hidden="true">
+      <div class="fan-card moon"><b>9</b><span>☾</span><small>Moon Moth</small></div>
+      <div class="fan-card ember"><b>8</b><span>◆</span><small>Ember Kite</small></div>
+      <div class="fan-card leaf"><b>7</b><span>♣</span><small>Leaf Dancer</small></div>
+      <div class="fan-card wave"><b>9</b><span>≈</span><small>Wave Singer</small></div>
+    </div>
+    <p class="eyebrow">A DUEL AT THE NIGHT MARKET</p>
+    <h1>Lantern Bazaar<br><em>Duel</em></h1>
+    <p class="tagline">Spend lanterns, claim Dawn, Market &amp; Night lanes,<br>and read the Keeper's intent before she strikes.</p>
+    <div class="title-rules">
+      <span>☾ ◆ ♣ ≈ <b>4 suits</b></span><span>🏮 <b>cost = lanterns</b></span><span>✦ <b>combos +2…+4</b></span><span>♥ <b>20 life · 8 rounds</b></span>
+    </div>
+    <button id="playBtn" class="big-btn" type="button">▶ &nbsp;Play the Duel</button>
+    <p class="title-how">Click a card → click a lane · Keys 1–7, ←/→, Enter · Space ends turn · H help</p>
+  </section>
+
+  <section id="endScreen" class="overlay hidden">
+    <div id="endLanterns" aria-hidden="true"></div>
+    <p class="eyebrow" id="endEyebrow">THE BAZAAR LIGHTS UP</p>
+    <h1 id="endTitle">You Win!</h1>
+    <p class="tagline" id="endText">The Ninth Stall is yours tonight.</p>
+    <div class="final-score">
+      <div><span>YOU</span><b id="finalPlayer">0</b><small id="finalPlayerLife">♥ 20</small></div>
+      <div class="final-vs">—</div>
+      <div><span>KEEPER</span><b id="finalKeeper">0</b><small id="finalKeeperLife">♥ 0</small></div>
+    </div>
+    <button id="againBtn" class="big-btn" type="button">↻ &nbsp;Play Again</button>
+  </section>
+
+  <section id="helpOverlay" class="overlay help hidden">
+    <div class="help-card">
+      <h2>How to play</h2>
+      <ul>
+        <li><b>Goal:</b> drop the Keeper to ♥0, or lead on score after 8 rounds.</li>
+        <li><b>Play:</b> each round spend 🏮 lanterns — click a hand card, then a lane (max 3 per lane). Trump suit gains <b>+2 power</b> and rotates every round.</li>
+        <li><b>Lane homes:</b> ◆ Ember +2 in Dawn · ♣ Leaf +2 in Market · ☾ Moon +2 in Night · ≈ Wave +1 anywhere.</li>
+        <li><b>Combos in a lane:</b> matching pair <b>+2</b> · three suits <b>Bazaar Trio +3</b> · 3 in sequence <b>Lantern Chain +4</b>.</li>
+        <li><b>Resolve:</b> higher lane power wins; loser takes damage equal to the gap (max 4) and winner scores up to 7. The Keeper's purse runs lighter — she answers with full information.</li>
+        <li><b>Read her:</b> the Keeper's hand is face-up and her intended suit is shown — counter it or concede a lane cheaply.</li>
+        <li><b>Keys:</b> 1–7 select · ←/→ lane · Enter play · Space/E end turn · H help · P pause · R restart.</li>
+      </ul>
+      <button id="closeHelpBtn" class="big-btn small" type="button">Back to the table</button>
+    </div>
+  </section>
+
+  <div id="pauseBadge" class="hidden">⏸ PAUSED — press P to resume</div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
